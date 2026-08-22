@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-coach.example.org/schemas/proposal.schema.json",
+  "title": "CoachProposal",
+  "description": "A single validated Skill Coach evolution proposal (plan Components 4 and 6). Produced from one or more CoachObservation records after aggregation; never itself applies a mutation. Mirrors src/proposal.ts#validateProposal exactly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state",
+    "usefulness",
+    "subject",
+    "evidenceRefs",
+    "rationale",
+    "affectedArtifacts",
+    "risks",
+    "humanGate"
+  ],
+  "properties": {
+    "state": {
+      "description": "Exact classification of the proposal. There is no unlisted or freeform state.",
+      "type": "string",
+      "enum": [
+        "NO_ACTION",
+        "MEMORY_PROPOSAL",
+        "SKILL_PROPOSAL",
+        "AGENT_PROPOSAL",
+        "RULE_PROPOSAL",
+        "CONFIG_OR_SECRET_ACTION",
+        "BLOCKED_EVIDENCE"
+      ]
+    },
+    "usefulness": {
+      "description": "Judgment of whether the evidence behind this proposal actually supports it.",
+      "type": "string",
+      "enum": ["USEFUL", "NOT_USEFUL", "INSUFFICIENT_EVIDENCE"]
+    },
+    "subject": {
+      "description": "Short label for what the proposal is about.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "evidenceRefs": {
+      "description": "Reference strings pointing at the evidence this proposal is based on. Never raw payload content.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+    },
+    "rationale": {
+      "description": "Human-written justification for the chosen state and usefulness.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "affectedArtifacts": {
+      "description": "Artifacts (paths, skill names, agent names, rule sections) this proposal would change.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "risks": {
+      "description": "Bounded list of identified risks. May be empty when none were found.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "humanGate": {
+      "description": "Declares whether a human approval checkpoint gates any resulting mutation. Every state other than NO_ACTION and BLOCKED_EVIDENCE requires humanGate.required = true, because a proposal can never apply itself without human review; the append-only ledger remains the source of truth for whether a grant was actually issued or consumed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "gate"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "gate": {
+          "description": "Short description of the required checkpoint, e.g. \"Plannotator review + /coach approve\".",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-coach.example.org/schemas/evaluation.schema.json",
+  "title": "CoachEvaluation",
+  "description": "A baseline-versus-candidate evaluation run for a Skill Coach candidate (plan Component 8). Runs the same positive, near-miss, and boundary trigger cases through isolated baseline and candidate arms and records each trigger's outcome; never itself decides publication. Evidence-only: reference strings and short labels, never raw transcript content or secret material.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "subject", "baseline", "candidate", "recommendation"],
+  "$defs": {
+    "triggerCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description", "outcome"],
+      "properties": {
+        "kind": {
+          "description": "Positive cases should load the candidate; near-miss cases with similar language should not; boundary cases exercise the candidate's real contract edge.",
+          "type": "string",
+          "enum": ["positive", "near_miss", "boundary"]
+        },
+        "description": {
+          "description": "Short, non-sensitive statement of the case exercised.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "outcome": {
+          "description": "Deterministic assertion result for this case in this arm.",
+          "type": "string",
+          "enum": ["pass", "fail"]
+        }
+      }
+    },
+    "evaluationArm": {
+      "description": "One side (baseline or candidate) of a paired evaluation run in its own isolated scratch working directory.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "triggerCases", "passCount", "failCount"],
+      "properties": {
+        "label": { "type": "string", "enum": ["baseline", "candidate"] },
+        "triggerCases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/triggerCase" }
+        },
+        "passCount": { "type": "integer", "minimum": 0 },
+        "failCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "runId": {
+      "description": "Identifier of the coach run this evaluation belongs to; matches the run directory under ~/.omp/agent/coach/runs/<run-id>/.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "subject": {
+      "description": "Short label for what candidate is being evaluated.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "baseline": { "$ref": "#/$defs/evaluationArm" },
+    "candidate": { "$ref": "#/$defs/evaluationArm" },
+    "recommendation": {
+      "description": "A candidate passes only when it improves the target contract without making near-miss triggering, security, or unrelated behavior worse.",
+      "type": "string",
+      "enum": ["PROMOTE", "REJECT", "NEEDS_REVISION"]
+    }
+  }
+}

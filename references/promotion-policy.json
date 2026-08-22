@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "proposalStates": [
+    "NO_ACTION",
+    "MEMORY_PROPOSAL",
+    "SKILL_PROPOSAL",
+    "AGENT_PROPOSAL",
+    "RULE_PROPOSAL",
+    "CONFIG_OR_SECRET_ACTION",
+    "BLOCKED_EVIDENCE"
+  ],
+  "usefulnessStates": [
+    "USEFUL",
+    "NOT_USEFUL",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "createEvidence": {
+    "independentVerifiedOccurrences": 2,
+    "singleOccurrenceAllowedWhen": "high-impact, non-obvious, strongly proven, and broadly reusable"
+  },
+  "requiredGates": [
+    "authoritative-evidence",
+    "duplicate-search",
+    "secret-and-portability-preflight",
+    "positive-negative-boundary-evaluation",
+    "human-publication-approval"
+  ],
+  "codeBearingAdditionalGate": "human-sandbox-execution-approval",
+  "canaryQualifyingUses": 3
+}
