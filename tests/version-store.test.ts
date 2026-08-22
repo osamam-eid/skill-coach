@@ -471,6 +471,20 @@ describe("input validation", () => {
 
     expect(() => store.snapshot("req-empty-targets", descriptor([]))).toThrow(VersionStoreError);
   });
+
+  test("accepts the unknown operation from shell classification (approved unknown mutations snapshot normally)", () => {
+    const root = temporaryRoot();
+    const stateDir = join(root, "coach");
+    mkdirSync(join(root, "workspace"), { recursive: true });
+    const target = join(root, "workspace", "script.sh");
+    writeFileSync(target, "echo ok");
+    const store = createVersionStore({ stateDir });
+
+    const record = store.snapshot("req-unknown-1", descriptor([target], { operation: "unknown" }));
+
+    expect(record.requestId).toBe("req-unknown-1");
+    expect(record.targets).toHaveLength(1);
+  });
 });
 
 describe("snapshot retention", () => {

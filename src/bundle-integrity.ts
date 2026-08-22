@@ -95,10 +95,10 @@ export const APPROVED_PACKAGE_MANIFEST: Readonly<Record<string, string>> = {
   "src/stage3-types.ts": "1568b3cbe28c16551cfc19888ba444450e8e64c0587fbfab8bd00415df30f75d",
   "src/stage4-types.ts": "8bc16318809759c943e0c3810092a128333fb5aa572aebc0f3bb319563f073fd",
   "src/types.ts": "2df191f40e676489514c1e815e0bd3af9470be1a67d736c21f5e47df4ef649c3",
-  "src/version-store.ts": "b15af609574e5dd2944674b53532ce93230633dc1b4ad2cce390e056bc93357c",
+  "src/version-store.ts": "572e7102473e0d7774b170d54261f5e3728d24e28b72bfc7cc0b7399c151cdcf",
 };
 
-export const APPROVED_PACKAGE_MANIFEST_HASH = "b1df272fff1b09bd819d4709d7361133923fb12d9d142708916d63f6191eed3d";
+export const APPROVED_PACKAGE_MANIFEST_HASH = "fce6e60fea1cad5224c1d2569b77d3971438c845ae5c38c4d11c11f3b3262d63";
 
 /**
  * Verify the reviewed enforcement package (`index.ts` + `src/*.ts`, minus

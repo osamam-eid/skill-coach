@@ -138,8 +138,21 @@ const VERIFICATION_FILE_NAME = "verification.json";
 const MAX_BASELINE_BYTES = 1_048_576; // 1 MiB
 const REQUEST_ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
 const DEFAULT_MAX_RUNS = 100;
-/** File-backed operations with local rollback support; remote Hindsight mutations are excluded. */
-const MUTATION_OPERATIONS: Record<string, true> = { write: true, edit: true, manage_skill: true, learn: true };
+/**
+ * File-backed operations with local rollback support; remote Hindsight
+ * mutations are excluded. `unknown` (destination-aware shell classification's
+ * ambiguous outcome) is included: an approved unknown mutation is a real,
+ * human-authorized write against local paths and needs its baseline snapshot
+ * like any other — excluding it made every approved unknown command fail at
+ * snapshot time (regression found in the wild, 2026-08-22).
+ */
+const MUTATION_OPERATIONS: Record<string, true> = {
+  write: true,
+  edit: true,
+  manage_skill: true,
+  learn: true,
+  unknown: true,
+};
 
 function errnoCode(err: unknown): string | undefined {
   return (err as NodeJS.ErrnoException | undefined)?.code;
