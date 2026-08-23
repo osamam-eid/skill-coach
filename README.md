@@ -43,6 +43,7 @@ Reports and reasons identify the terminal they came from (resolved Terminal tab 
 
 ## Installation
 
+
 Install this directory as the OMP extension package at:
 
 ```text
@@ -51,11 +52,20 @@ Install this directory as the OMP extension package at:
 
 Deployment must follow the protected procedure in [TECHNICAL.md](TECHNICAL.md): isolated build, pinned manifest, full verification, independent review, exact human approval, atomic out-of-band copy, then restart every open OMP process. The guard intentionally fails closed between the copy and the restart — that is the tamper check catching its own stale pin.
 
-## Verification
+## The policy layer
 
-- Combined runtime hash: `b1df272fff1b09bd819d4709d7361133923fb12d9d142708916d63f6191eed3d`
-- Automated tests: **1203 passed, 0 failed**
+[`policy/omp-skill-coach/SKILL.md`](policy/omp-skill-coach/SKILL.md) is the source of truth for the reasoning policy the runtime hash-pins: usefulness gates, classification taxonomy, evaluation protocol, and the two human publication gates.
+
+Installing the policy means copying that file to `~/.omp/agent/managed-skills/omp-skill-coach/SKILL.md`. **Editing `policy/` in this repository changes nothing at runtime** until you copy the updated file into place and re-pin its hash (`bun scripts/hash-bundle.ts ~/.omp/agent/managed-skills/omp-skill-coach/SKILL.md`, then update `APPROVED_COACH_BUNDLE_HASH`). Until both steps run, the guard fails closed against the new bytes — by design.
+
+## Verification
+- Combined runtime hash: `fce6e60fea1cad5224c1d2569b77d3971438c845ae5c38c4d11c11f3b3262d63`
+- Automated tests: **1204 passed, 0 failed**
 - Pre-publication audit: full-tree secret/portability/personal-identifier scan clean; all credential-shaped strings are synthetic test fixtures (AWS documented examples, sequential dummies).
+
+## What is new in v0.3.2
+
+The reasoning policy joined the repository as [`policy/omp-skill-coach/SKILL.md`](policy/omp-skill-coach/SKILL.md), generalized so any memory service can plug in where the examples mention one — making the whole coach self-contained and publicly adoptable.
 
 ## Repository map
 
@@ -67,4 +77,5 @@ Deployment must follow the protected procedure in [TECHNICAL.md](TECHNICAL.md): 
 | `schemas/` | Observation, proposal, and evaluation contracts |
 | `references/` | Promotion policy and human-readable pinned manifest |
 | `scripts/` | Deterministic bundle hashing |
+| `policy/` | Source of truth for the reasoning policy (`omp-skill-coach` SKILL.md) — see The policy layer |
 | [TECHNICAL.md](TECHNICAL.md) | Detailed architecture, deployment model, and the one sanctioned process spawn |
